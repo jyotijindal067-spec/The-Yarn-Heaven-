@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Yarn Heaven | Designed by Jyoti Jindal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-beige: #fdfaf8;
+            --deep-rose: #a67c52;
+            --soft-gold: #d4a373;
+            --text-dark: #2d2d2d;
+            --border: #ece2d9;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--warm-beige);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--deep-rose);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            margin-left: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: 0.3s ease;
+        }
+
+        .nav-links button:hover { color: var(--soft-gold); }
+
+        /* Page Transitions */
+        .page { display: none; padding: 80px 10%; animation: fadeIn 0.6s ease-out; min-height: 70vh; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Section */
+        .hero { text-align: center; max-width: 900px; margin: 0 auto; padding-top: 40px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.8rem; margin-bottom: 15px; font-weight: 400; }
+        .hero p { font-size: 1.1rem; color: #777; max-width: 600px; margin: 0 auto 40px; }
+
+        /* Catalogue Section */
+        .catalogue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+        .catalogue-item {
+            border: 1px solid var(--border);
+            padding: 60px 30px;
+            text-align: center;
+            background: white;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .catalogue-item:hover { 
+            border-color: var(--soft-gold); 
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(212, 163, 115, 0.1);
+            transform: translateY(-5px);
+        }
+        .catalogue-item h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 15px; }
+        .catalogue-item span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--soft-gold); }
+
+        /* About Section */
+        .founder-profile {
+            background: white;
+            padding: 60px;
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .founder-header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+        .founder-name { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--deep-rose); margin: 0; }
+        .founder-title { font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: #999; margin-top: 5px; }
+
+        /* Contact Section */
+        .contact-wrap { max-width: 500px; margin: 0 auto; text-align: center; }
+        .insta-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 45px;
+            background: var(--text-dark);
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .insta-link:hover { background: var(--soft-gold); }
+
+        /* Footer */
+        footer { 
+            text-align: center; 
+            padding: 60px 20px; 
+            border-top: 1px solid var(--border); 
+            margin-top: 50px;
+            background: white;
+        }
+        .footer-credit { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #bbb; }
+        .footer-name { color: var(--text-dark); font-weight: 500; text-decoration: none; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo" onclick="showPage('home')">The Yarn Heaven</a>
+        <div class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('catalogue')">Catalogue</button>
+            <button onclick="showPage('about')">About</button>
+            <button onclick="showPage('contact')">Contact</button>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Artistry in Every Stitch.</h1>
+            <p>A curated collection of premium crochet creations where handmade isn’t just a product—it’s a feeling.</p>
+            <a href="https://www.instagram.com/the_yarnheaven" class="insta-link" target="_blank">View Live Portfolio</a>
+        </div>
+    </div>
+
+    <div id="catalogue" class="page">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <span style="letter-spacing: 3px; color: var(--soft-gold); font-size: 0.8rem;">CURATED COLLECTIONS</span>
+            <h2 style="font-family: 'Playfair Display'; font-size: 2.8rem; margin-top: 10px;">The Interactive Catalogue</h2>
+        </div>
+        <div class="catalogue-grid">
+            <div class="catalogue-item" onclick="window.open('https://www.instagram.com/the_yarnheaven', '_blank')">
+                <span>01</span>
+                <h3>Everlasting Flowers</h3>
+                <p>Floral magic hand-stitched for eternity.</p>
+            </div>
+            <div class="catalogue-item" onclick="window.open('https://www.instagram.com/the_yarnheaven', '_blank')">
+                <span>02</span>
+                <h3>Bespoke Gifts</h3>
+                <p>Personalized treasures for life's big moments.</p>
+            </div>
+            <div class="catalogue-item" onclick="window.open('https://www.instagram.com/the_yarnheaven', '_blank')">
+                <span>03</span>
+                <h3>Home Accents</h3>
+                <p>Adding warmth and charm to your everyday space.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <div class="founder-profile">
+            <div class="founder-header">
+                <h2 class="founder-name">Jyoti Jindal</h2>
+                <div class="founder-title">Founder, CEO & Lead Designer</div>
+            </div>
+            <p>The Yarn Heaven is a cozy corner for handmade crochet creations, born from a passion for detail and the belief that every piece should bring a "little bit of magic" into your home.</p>
+            <p>Under the creative direction of <strong>Jyoti Jindal</strong>, we specialize in soft, premium yarn products that balance modern charm with the timeless patience of traditional craftsmanship.</p>
+            <p>At The Yarn Heaven, we don't just sell items; we share a feeling of comfort, beauty, and personal touch.</p>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <div class="contact-wrap">
+            <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem;">Let's Connect</h2>
+            <p>For custom commissions, collaborations, or inquiries, please reach out via our direct channel.</p>
+            <a href="https://www.instagram.com/the_yarnheaven" class="insta-link">Message @the_yarnheaven</a>
+            <p style="margin-top: 40px; font-size: 0.8rem; color: #999;">Response time: Within 24 hours</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-credit">
+            &copy; 2026 THE YARN HEAVEN | DESIGNED BY <span class="footer-name">JYOTI JINDAL</span>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
